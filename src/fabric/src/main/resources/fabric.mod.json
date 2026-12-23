@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${mod_version}",
+  "name": "${mod_name}",
+  "description": "An Extra Touch's sounds and effects that newer versions of Minecraft still lack. A port of the 1.7.10 mod by Angelic Industries.",
+  "authors": ["${mod_authors}"],
+  "license": "${mod_license}",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["gtnhqol.anextratouch.fabric.FabricEntry"],
+    "client": ["gtnhqol.anextratouch.fabric.FabricClient"]
+  },
+  "mixins": ["anextratouch.mixins.json"],
+  "depends": {
+    "fabricloader": ">=${fabric_loader_version}",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=${java_version}",
+    "fabric-api": "*"
+  }
+}

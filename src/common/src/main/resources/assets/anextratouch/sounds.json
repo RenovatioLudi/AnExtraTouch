@@ -1,0 +1,94 @@
+{
+  "waterfall.0": {
+    "sounds": [
+      "anextratouch:ambient/stream/waterfall0"
+    ],
+    "subtitle": "subtitles.anextratouch.waterfall"
+  },
+  "waterfall.1": {
+    "sounds": [
+      "anextratouch:ambient/stream/waterfall1"
+    ],
+    "subtitle": "subtitles.anextratouch.waterfall"
+  },
+  "waterfall.2": {
+    "sounds": [
+      "anextratouch:ambient/stream/waterfall2"
+    ],
+    "subtitle": "subtitles.anextratouch.waterfall"
+  },
+  "waterfall.3": {
+    "sounds": [
+      "anextratouch:ambient/stream/waterfall3"
+    ],
+    "subtitle": "subtitles.anextratouch.waterfall"
+  },
+  "waterfall.4": {
+    "sounds": [
+      "anextratouch:ambient/stream/waterfall4"
+    ],
+    "subtitle": "subtitles.anextratouch.waterfall"
+  },
+  "waterfall.5": {
+    "sounds": [
+      "anextratouch:ambient/stream/waterfall5"
+    ],
+    "subtitle": "subtitles.anextratouch.waterfall"
+  },
+  "waves.waves_breaking": {
+    "sounds": [
+      "anextratouch:waves/wave_0",
+      "anextratouch:waves/wave_1",
+      "anextratouch:waves/wave_2",
+      "anextratouch:waves/wave_3",
+      "anextratouch:waves/wave_4",
+      "anextratouch:waves/wave_5",
+      "anextratouch:waves/wave_6",
+      "anextratouch:waves/wave_7",
+      "anextratouch:waves/wave_8",
+      "anextratouch:waves/wave_9",
+      "anextratouch:waves/wave_10"
+    ],
+    "subtitle": "subtitles.anextratouch.wave"
+  },
+  "weather.thunder": {
+    "sounds": [
+      {
+        "name": "anextratouch:weather/thunder1",
+        "stream": true
+      },
+      {
+        "name": "anextratouch:weather/thunder2",
+        "stream": true
+      },
+      {
+        "name": "anextratouch:weather/thunder3",
+        "stream": true
+      },
+      {
+        "name": "anextratouch:weather/thunder4",
+        "stream": true
+      },
+      {
+        "name": "anextratouch:weather/thunder5",
+        "stream": true
+      },
+      {
+        "name": "anextratouch:weather/thunder6",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.entity.lightning_bolt.thunder"
+  },
+  "screenshot": {
+    "sounds": [
+      "anextratouch:misc/screenshot"
+    ]
+  },
+  "entity.poof": {
+    "sounds": [
+      "anextratouch:entity/generic/poof"
+    ],
+    "subtitle": "subtitles.anextratouch.poof"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "gtnhqol.anextratouch.mixin",
+  "compatibilityLevel": "JAVA_${java_version}",
+  "mixins": [
+    "LivingEntityMixin"
+  ],
+  "client": [
+    "CameraMixin",
+    "ChannelAccessor",
+    "GameRendererMixin",
+    "ScreenshotMixin",
+    "SoundEngineAccessor",
+    "SoundEngineMixin",
+    "SoundManagerAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

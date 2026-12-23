@@ -1,0 +1,10 @@
+An Extra Touch (modern port)
+Copyright (c) 2026 Renovatio Ludi
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public
+License, version 3, as published by the Free Software Foundation. It comes with no warranty. The license text is in
+COPYING (COPYING_anextratouch inside the jars).
+
+It is a port of An Extra Touch for Minecraft 1.7.10 by Angelic Industries (LGPL-3.0), whose code is used here under
+the GPL as the LGPL allows. The camera shake code comes from Camera Overhaul (GPL-3.0). The sound recordings keep
+their own terms, listed in THIRD_PARTY_NOTICES.md; two of them may not be used commercially.

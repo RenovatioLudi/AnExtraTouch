@@ -1,0 +1,66 @@
+package gtnhqol.anextratouch.client;
+
+import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
+import net.minecraft.client.resources.sounds.SoundInstance;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * A positioned sound with a straight-line falloff to {@code range}, worked out here: the game's own falloff stops
+ * at the range in sounds.json, and OpenAL doesn't fade stereo files at all.
+ */
+final class FadingSound extends AbstractTickableSoundInstance {
+
+    /** Sounds that are heard spread around the listener when closer than this (0 = a point). */
+    private final float sourceRadius;
+    private float base;
+    private double range;
+
+    FadingSound(SoundEvent event, float base, float pitch, double x, double y, double z, double range,
+            boolean loop, float sourceRadius) {
+        super(event, SoundSource.AMBIENT, RandomSource.create());
+        this.sourceRadius = sourceRadius;
+        this.base = base;
+        this.pitch = pitch;
+        this.x = x;
+        this.y = y;
+        this.z = z;
+        this.range = range;
+        this.looping = loop;
+        this.delay = 0;
+        this.attenuation = SoundInstance.Attenuation.NONE;
+        fade();
+    }
+
+    float sourceRadius() {
+        return sourceRadius;
+    }
+
+    void update(float newBase, double newRange) {
+        base = newBase;
+        range = newRange;
+    }
+
+    void end() {
+        stop();
+    }
+
+    private void fade() {
+        Vec3 ear = ClientHooks.cameraPosition();
+        double distance = ear.distanceTo(new Vec3(x, y, z));
+        double gain = range <= 0 ? 0 : Math.max(0, 1 - distance / range);
+        volume = (float) (Math.max(0, Math.min(1, base)) * gain);
+    }
+
+    @Override
+    public void tick() {
+        fade();
+    }
+
+    @Override
+    public boolean canStartSilent() {
+        return true;
+    }
+}
