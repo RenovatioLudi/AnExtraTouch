@@ -1,6 +1,6 @@
 {
   "anextratouch.config.title": "An Extra Touch",
-  "anextratouch.config.lists": "Block, biome and sound lists: config/anextratouch.properties",
+  "anextratouch.config.lists": "Edit the lists in config/anextratouch.properties",
   "key.anextratouch.config": "Open settings",
   "key.categories.anextratouch": "An Extra Touch",
   "key.category.anextratouch.main": "An Extra Touch",
