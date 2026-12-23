@@ -41,6 +41,13 @@ public final class AnExtraTouch {
         return revision;
     }
 
+    /** Picks up edits made to the file while the game is running. */
+    public static void reload() {
+        if (configFile == null || !Settings.readable(configFile)) return;
+        settings = Settings.load(configFile, LOGGER::warn);
+        revision++;
+    }
+
     public static void settingsChanged() {
         revision++;
         if (configFile != null) settings.save(configFile, LOGGER::warn);

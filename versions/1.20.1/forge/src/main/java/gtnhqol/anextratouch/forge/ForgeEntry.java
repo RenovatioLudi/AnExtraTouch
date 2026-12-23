@@ -12,12 +12,14 @@ import net.minecraftforge.client.settings.KeyConflictContext;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.IExtensionPoint;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.fml.loading.FMLPaths;
+import net.minecraftforge.network.NetworkConstants;
 
 /** The Forge 1.20.1 entry point. On a dedicated server only trampling does anything. */
 @Mod(AnExtraTouch.MODID)
@@ -25,6 +27,9 @@ public final class ForgeEntry {
 
     public ForgeEntry() {
         AnExtraTouch.init(FMLPaths.CONFIGDIR.get(), id -> ModList.get().isLoaded(id));
+        // neither side needs the other to have the mod, so don't mark servers as incompatible in the list
+        ModLoadingContext.get().registerExtensionPoint(IExtensionPoint.DisplayTest.class,
+                () -> new IExtensionPoint.DisplayTest(() -> NetworkConstants.IGNORESERVERONLY, (version, isNetwork) -> true));
         if (FMLEnvironment.dist != Dist.CLIENT) return;
         Client.init(FMLJavaModLoadingContext.get().getModEventBus());
     }

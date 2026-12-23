@@ -28,6 +28,8 @@ public final class ConfigScreen extends Screen {
     public ConfigScreen(Screen parent) {
         super(Component.translatable("anextratouch.config.title"));
         this.parent = parent;
+        // the lists are edited in the file, so take what it says now before anything here saves over it
+        AnExtraTouch.reload();
         for (Field f : Settings.fields()) {
             if (f.getType() != String[].class) options.add(f);
         }

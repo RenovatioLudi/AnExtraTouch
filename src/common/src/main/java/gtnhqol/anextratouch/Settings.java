@@ -186,6 +186,17 @@ public final class Settings {
         }
     }
 
+    /** False for a file that exists but can't be read at all, which load would answer with the defaults. */
+    public static boolean readable(Path file) {
+        if (!Files.exists(file)) return true;
+        try {
+            new Properties().load(new StringReader(new String(Files.readAllBytes(file), StandardCharsets.UTF_8)));
+            return true;
+        } catch (IOException | IllegalArgumentException e) {
+            return false;
+        }
+    }
+
     /** Reads {@code file}; writes it with the defaults when it doesn't exist. */
     public static Settings load(Path file, Consumer<String> warn) {
         Settings s = new Settings();
