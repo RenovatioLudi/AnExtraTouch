@@ -19,6 +19,7 @@ final class NeiSounds {
 
     private static boolean looked;
     private static Method groups;
+    private static Method itemsLoaded;
     // how many bookmarks there were last time, or -1 before the first count in this world
     private static int bookmarks = -1;
 
@@ -36,7 +37,18 @@ final class NeiSounds {
             looked = true;
             hook();
         }
-        if (groups != null && bookmarks < 0) bookmarks = count();
+        if (groups != null && bookmarks < 0 && ready()) bookmarks = count();
+    }
+
+    /** NEI leaves out bookmarks of items it hasn't listed yet, so a count before its list is built is too low. */
+    private static boolean ready() {
+        try {
+            return (Boolean) itemsLoaded.invoke(null);
+        } catch (ReflectiveOperationException | LinkageError e) {
+            AnExtraTouch.LOGGER.warn("Couldn't ask NEI about its item list", e);
+            groups = null;
+            return false;
+        }
     }
 
     private static void hook() {
@@ -47,6 +59,8 @@ final class NeiSounds {
             return;
         }
         try {
+            itemsLoaded = Class.forName("codechicken.nei.ItemList", false, NeiSounds.class.getClassLoader())
+                    .getMethod("isLoaded");
             groups = api.getMethod("getBookmarkGroups");
             api.getMethod("onBookmarksChanged", Runnable.class).invoke(null, (Runnable) NeiSounds::bookmarksChanged);
         } catch (ReflectiveOperationException | LinkageError e) {
@@ -77,7 +91,9 @@ final class NeiSounds {
     private static void bookmarksChanged() {
         if (Minecraft.getInstance().level == null || groups == null) return;
         int before = bookmarks;
-        bookmarks = count();
+        // while NEI is listing its items the count can't be trusted: start over once it has finished
+        bookmarks = ready() ? count() : -1;
+        if (groups == null) return;
         if (before < 0 || bookmarks < 0 || bookmarks == before) return;
         if (AnExtraTouch.settings().extraBookmarks) play(bookmarks > before ? "bookmark.add" : "bookmark.remove", 1);
     }
