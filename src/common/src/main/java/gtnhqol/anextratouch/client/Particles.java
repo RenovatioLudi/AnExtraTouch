@@ -175,7 +175,7 @@ public final class Particles {
     private static final class Splash extends Quad {
 
         Splash(ClientLevel level, double x, double y, double z, float red, float green, float blue) {
-            super(level, x, y, z, 0, 0, 0, sprite(false, "generic_0"));
+            super(level, x, y, z, 0, 0, 0, sprite(true, "drip_splash_" + (int) (Math.random() * 4)));
             xd *= 0.3;
             yd = random.nextFloat() * 0.2 + 0.1;
             zd *= 0.3;
@@ -335,7 +335,10 @@ public final class Particles {
         /** Lit from the water under the crest, and glowing on full moon nights. */
         private boolean moonlit() {
             //#if <=1.21.1
-            return !level.isDay() && level.getMoonPhase() == 0;
+            // isDay() keeps its value from joining on the client, so read the clock
+            long clock = level.getDayTime() % 24000;
+            return !level.dimensionType().hasFixedTime() && clock >= 13000 && clock < 23000
+                    && level.getMoonPhase() == 0;
             //#else
             return level.isDarkOutside() && level.environmentAttributes()
                     .getValue(net.minecraft.world.attribute.EnvironmentAttributes.MOON_PHASE, position())

@@ -15,6 +15,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.phys.Vec3;
 
 /** The mod's own sounds, and the changes to the game's: thunder, throws and sounds that shake the camera. */
 public final class Sounds {
@@ -71,7 +72,7 @@ public final class Sounds {
             if (path.equals("entity.lightning_bolt.thunder") && AnExtraTouch.thunderOn()) {
                 return thunder(sound, s);
             }
-            if (s.itemThrowSoundsEnabled && isThrow(path)) return thrown(sound);
+            if (s.itemThrowSoundsEnabled && isThrow(path)) return thrown(sound, path);
         }
         if (s.cameraOverhaulEnabled && s.cameraSoundShakesEnabled) shake(sound, namespace, path);
         return sound;
@@ -100,15 +101,22 @@ public final class Sounds {
 
     private static SoundInstance thunder(SoundInstance vanilla, Settings s) {
         float volume = Math.max(0, Math.min(1, volumeOf(vanilla)));
-        return flat(event("weather.thunder"), SoundSource.WEATHER,
-                (float) (volume * s.thunderSoundVolume), vanilla.getPitch());
+        double x = vanilla.getX(), y = vanilla.getY(), z = vanilla.getZ();
+        // a source much wider than the strike is far rumbles all around, leaning a little towards the strike
+        float radius = (float) Math.max(16, 4 * ClientHooks.cameraPosition().distanceTo(new Vec3(x, y, z)));
+        FadingSound thunder = new FadingSound(event("weather.thunder"), SoundSource.WEATHER,
+                (float) (volume * s.thunderSoundVolume), 1, x, y, z, 1.0e9, false, radius);
+        ClientHooks.spreadSoon(thunder);
+        return thunder;
     }
 
-    private static SoundInstance thrown(SoundInstance vanilla) {
+    private static SoundInstance thrown(SoundInstance vanilla, String path) {
         float volume = volumeOf(vanilla);
-        SoundEvent witch = SoundEvent.createVariableRangeEvent(Ids.vanilla("entity.witch.throw"));
-        return at(witch, SoundSource.PLAYERS, volume, 0.9f + RANDOM.nextFloat() * 0.2f, vanilla.getX(),
-                vanilla.getY(), vanilla.getZ());
+        // the witch's throwing sound, under our own event so the subtitle still names what was thrown
+        String kind = path.equals("entity.snowball.throw") ? "snowball" : path.equals("entity.egg.throw") ? "egg"
+                : path.equals("entity.ender_pearl.throw") ? "ender_pearl" : "bottle";
+        return at(event("throw." + kind), SoundSource.PLAYERS, volume, 0.9f + RANDOM.nextFloat() * 0.2f,
+                vanilla.getX(), vanilla.getY(), vanilla.getZ());
     }
 
     private static void shake(SoundInstance sound, String namespace, String path) {

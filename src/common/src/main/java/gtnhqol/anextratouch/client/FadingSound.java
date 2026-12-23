@@ -18,9 +18,9 @@ final class FadingSound extends AbstractTickableSoundInstance {
     private float base;
     private double range;
 
-    FadingSound(SoundEvent event, float base, float pitch, double x, double y, double z, double range,
-            boolean loop, float sourceRadius) {
-        super(event, SoundSource.AMBIENT, RandomSource.create());
+    FadingSound(SoundEvent event, SoundSource category, float base, float pitch, double x, double y, double z,
+            double range, boolean loop, float sourceRadius) {
+        super(event, category, RandomSource.create());
         this.sourceRadius = sourceRadius;
         this.base = base;
         this.pitch = pitch;

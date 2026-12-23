@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
@@ -161,11 +162,11 @@ final class Waves {
     static void breaking(Wave wave, ClientLevel level) {
         Settings s = AnExtraTouch.settings();
         if (wave.playedSound || s.waveVolume <= 0) return;
-        if (RANDOM.nextInt(s.waveBreakingSoundChance + 1) != 0) return;
+        if (RANDOM.nextInt(Math.min(s.waveBreakingSoundChance, Integer.MAX_VALUE - 1) + 1) != 0) return;
         float volume = wave.soundVolume(s.waveVolume, level.getRainLevel(1), level.getThunderLevel(1),
                 RANDOM.nextFloat());
         double range = s.waveSoundRange > 0 ? s.waveSoundRange : 16 * Math.max(1, volume);
-        Sounds.play(new FadingSound(Sounds.event("waves.waves_breaking"), volume, 0.7f + RANDOM.nextFloat() * 0.8f,
+        Sounds.play(new FadingSound(Sounds.event("waves.waves_breaking"), SoundSource.AMBIENT, volume, 0.7f + RANDOM.nextFloat() * 0.8f,
                 wave.x, wave.y, wave.z, range, false, 0));
         wave.playedSound = true;
     }

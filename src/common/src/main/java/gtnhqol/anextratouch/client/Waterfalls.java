@@ -12,6 +12,7 @@ import java.util.Map;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -109,8 +110,8 @@ final class Waterfalls {
                 continue;
             }
             float pitch = 1 + 0.2f * (RANDOM.nextFloat() - RANDOM.nextFloat());
-            sound = new FadingSound(Sounds.event("waterfall." + Cascade.variant(t.strength())), volume, pitch,
-                    t.x(), t.y(), t.z(), range, true, 50f);
+            sound = new FadingSound(Sounds.event("waterfall." + Cascade.variant(t.strength())), SoundSource.AMBIENT,
+                    volume, pitch, t.x(), t.y(), t.z(), range, true, 50f);
             PLAYING.put(t.key(), sound);
             Sounds.play(sound);
             ClientHooks.spread(sound);

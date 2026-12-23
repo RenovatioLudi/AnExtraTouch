@@ -80,6 +80,7 @@ public final class CameraShake {
         Settings s = AnExtraTouch.settings();
         Minecraft mc = Minecraft.getInstance();
         if (!s.cameraOverhaulEnabled || (entity instanceof LivingEntity living && living.isSleeping())) {
+            SHAKES.clear();
             pitch = yaw = roll = 0;
             lastNanos = 0;
             return;

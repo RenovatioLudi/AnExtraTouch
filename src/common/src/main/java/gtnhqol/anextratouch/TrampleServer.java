@@ -26,6 +26,7 @@ public final class TrampleServer {
 
     /** Called when a creature on the server has moved into another block. */
     public static void entered(ServerLevel level, LivingEntity entity, BlockPos pos) {
+        if (entity.isSpectator()) return;
         Settings s = AnExtraTouch.settings();
         if (builtFor != AnExtraTouch.revision()) {
             builtFor = AnExtraTouch.revision();

@@ -49,17 +49,17 @@ public final class Settings {
     public boolean wetParticlesEnabled = true;
     public boolean wetnessRainEnabled = true;
     @Range(min = 0.1, max = 100) public double wetnessDuration = 1.0;
-    @Range(min = 0, max = 10) public double wetnessParticleDensity = 1.0;
+    @Range(min = 0.1, max = 100) public double wetnessParticleDensity = 1.0;
     public String[] wetnessEntityBlacklist = { "minecraft:silverfish", "minecraft:endermite", "minecraft:bee" };
 
     @Group("steam_and_lava")
     public boolean steamEnabled = true;
     public boolean lavaJetsEnabled = true;
-    @Range(min = 1, max = 32) public int thermalEffectRange = 16;
-    @Range(min = 0, max = 4096) public int thermalEffectMaxSources = 128;
-    @Range(min = 0, max = 10) public double steamParticleDensity = 1.0;
-    @Range(min = 0, max = 1) public double lavaJetChance = 0.0005;
-    @Range(min = 0, max = 2) public double lavaJetSoundVolume = 0.5;
+    @Range(min = 4, max = 32) public int thermalEffectRange = 16;
+    @Range(min = 16, max = 512) public int thermalEffectMaxSources = 128;
+    @Range(min = 0, max = 4) public double steamParticleDensity = 1.0;
+    @Range(min = 0, max = 0.05) public double lavaJetChance = 0.0005;
+    @Range(min = 0, max = 1) public double lavaJetSoundVolume = 0.5;
     public String[] steamSourceBlocks = { "minecraft:water", "minecraft:water_cauldron" };
     public String[] steamHeatBlocks = { "minecraft:lava", "minecraft:furnace[lit]" };
     public String[] lavaJetSourceBlocks = { "minecraft:lava" };
@@ -75,15 +75,15 @@ public final class Settings {
     @Range(min = 1, max = 64) public int waveSearchDistance = 14;
     @Range(min = 8, max = 256) public int waveSpawnDistance = 64;
     @Range(min = 0, max = 16) public double waveSpawnAmount = 0.7;
-    @Range(min = 0, max = 1200) public int waveSpawnFrequency = 20;
-    @Range(min = 0, max = 64) public int waveSpawnDistanceFromShoreMin = 4;
-    @Range(min = 0, max = 64) public int waveSpawnDistanceFromShoreMax = 48;
+    @Range(min = 0, max = Integer.MAX_VALUE) public int waveSpawnFrequency = 20;
+    @Range(min = 0, max = 256) public int waveSpawnDistanceFromShoreMin = 4;
+    @Range(min = 0, max = 512) public int waveSpawnDistanceFromShoreMax = 48;
     @Range(min = 0, max = 360) public int waveSpawningFOVLimit = 140;
     @Range(min = 0, max = 10) public double waveVolume = 1.0;
     @Range(min = 0, max = 512) public double waveSoundRange = 128;
-    @Range(min = 0, max = 1000) public int waveBreakingSoundChance = 40;
+    @Range(min = 0, max = Integer.MAX_VALUE) public int waveBreakingSoundChance = 40;
     @Range(min = 0.1, max = 8) public double waveScale = 1.0;
-    public String[] waveBiomes = { "#minecraft:is_ocean", "#minecraft:is_beach" };
+    public String[] waveBiomes = { "#minecraft:is_ocean", "#minecraft:is_beach", "minecraft:stony_shore" };
 
     @Group("thunder")
     public boolean thunderSoundsEnabled = true;
@@ -92,19 +92,19 @@ public final class Settings {
     @Group("camera")
     public boolean cameraOverhaulEnabled = true;
     public boolean cameraDisableWhilePaused = true;
-    @Range(min = 0, max = 45) public double cameraShakeMaxIntensity = 2.5;
-    @Range(min = 0, max = 60) public double cameraShakeMaxFrequency = 6.0;
+    @Range(min = 0, max = 100) public double cameraShakeMaxIntensity = 2.5;
+    @Range(min = 0.1, max = 100) public double cameraShakeMaxFrequency = 6.0;
     public boolean cameraFallingShakeEnabled = true;
-    @Range(min = 0, max = 256) public double cameraFallingShakeMinDistance = 3;
-    @Range(min = 0, max = 256) public double cameraFallingShakeMaxDistance = 16;
-    @Range(min = 0, max = 10) public double cameraFallingShakeIntensity = 1.2;
-    @Range(min = 0, max = 20) public double cameraFallingShakeFrequency = 1.4;
+    @Range(min = 0, max = 1000) public double cameraFallingShakeMinDistance = 3;
+    @Range(min = 0.1, max = 1000) public double cameraFallingShakeMaxDistance = 16;
+    @Range(min = 0, max = 100) public double cameraFallingShakeIntensity = 1.2;
+    @Range(min = 0.1, max = 100) public double cameraFallingShakeFrequency = 1.4;
     public boolean cameraFallShakeEnabled = true;
-    @Range(min = 0, max = 256) public double cameraFallShakeMinDistance = 4;
-    @Range(min = 0, max = 256) public double cameraFallShakeMaxDistance = 20;
+    @Range(min = 0, max = 1000) public double cameraFallShakeMinDistance = 4;
+    @Range(min = 0.1, max = 1000) public double cameraFallShakeMaxDistance = 20;
     @Range(min = 0, max = 1) public double cameraFallShakeMaxTrauma = 0.45;
-    @Range(min = 0, max = 20) public double cameraFallShakeFrequency = 0.8;
-    @Range(min = 0, max = 20) public double cameraFallShakeLength = 0.55;
+    @Range(min = 0.1, max = 100) public double cameraFallShakeFrequency = 0.8;
+    @Range(min = 0.05, max = 100) public double cameraFallShakeLength = 0.55;
     public boolean cameraSoundShakesEnabled = true;
     /** One rule per entry: sound=..;trauma=..;radius=..;frequency=..;duration=.. (entries split by |). */
     public String[] cameraSoundShakes = {

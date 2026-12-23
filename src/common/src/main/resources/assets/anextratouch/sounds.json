@@ -90,5 +90,41 @@
       "anextratouch:entity/generic/poof"
     ],
     "subtitle": "subtitles.anextratouch.poof"
+  },
+  "throw.snowball": {
+    "subtitle": "subtitles.entity.snowball.throw",
+    "sounds": [
+      {
+        "name": "minecraft:entity.witch.throw",
+        "type": "event"
+      }
+    ]
+  },
+  "throw.egg": {
+    "subtitle": "subtitles.entity.egg.throw",
+    "sounds": [
+      {
+        "name": "minecraft:entity.witch.throw",
+        "type": "event"
+      }
+    ]
+  },
+  "throw.ender_pearl": {
+    "subtitle": "subtitles.entity.ender_pearl.throw",
+    "sounds": [
+      {
+        "name": "minecraft:entity.witch.throw",
+        "type": "event"
+      }
+    ]
+  },
+  "throw.bottle": {
+    "subtitle": "subtitles.entity.potion.throw",
+    "sounds": [
+      {
+        "name": "minecraft:entity.witch.throw",
+        "type": "event"
+      }
+    ]
   }
 }

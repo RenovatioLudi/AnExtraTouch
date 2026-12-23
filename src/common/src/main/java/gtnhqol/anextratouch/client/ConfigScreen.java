@@ -77,7 +77,7 @@ public final class ConfigScreen extends Screen {
 
     private void label(Component text, int x, int y, int w) {
         StringWidget widget = new StringWidget(x, y, w, 10, text, font);
-        //#if 1.20.1
+        //#if <=1.21.1
         widget.alignLeft();
         //#endif
         addRenderableWidget(widget);

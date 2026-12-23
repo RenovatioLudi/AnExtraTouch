@@ -15,6 +15,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -47,6 +48,8 @@ final class WetDrips {
         }
         for (Entity entity : level.entitiesForRendering()) {
             if (!(entity instanceof LivingEntity living) || entity.distanceToSqr(viewer) > RANGE_SQ) continue;
+            // neither spectators nor armour stands existed in 1.7.10
+            if (entity.isSpectator() || entity instanceof ArmorStand) continue;
             if (Arrays.asList(s.wetnessEntityBlacklist)
                     .contains(BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString())) continue;
             tick(level, living, s);

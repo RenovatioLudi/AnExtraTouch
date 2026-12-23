@@ -5,6 +5,8 @@ import gtnhqol.anextratouch.Settings;
 import gtnhqol.anextratouch.mixin.ChannelAccessor;
 import gtnhqol.anextratouch.mixin.SoundEngineAccessor;
 import gtnhqol.anextratouch.mixin.SoundManagerAccessor;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Consumer;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -27,6 +29,7 @@ public final class ClientHooks {
 
     private static ClientLevel level;
     private static KeyMapping settingsKey;
+    private static final List<FadingSound> unspread = new ArrayList<>();
 
     private ClientHooks() {
     }
@@ -52,6 +55,8 @@ public final class ClientHooks {
             clear();
         }
         LocalPlayer player = mc.player;
+        unspread.forEach(ClientHooks::spread);
+        unspread.clear();
         if (level == null || player == null || mc.isPaused()) return;
         Vec3 viewer = cameraPosition();
         CameraShake.tick(player);
@@ -105,6 +110,11 @@ public final class ClientHooks {
                 });
             }
         };
+    }
+
+    /** For a sound the game hasn't started yet: spreads it at the next tick. */
+    static void spreadSoon(FadingSound sound) {
+        unspread.add(sound);
     }
 
     /** Spreads a playing sound around the listener when nearer than its radius. */
