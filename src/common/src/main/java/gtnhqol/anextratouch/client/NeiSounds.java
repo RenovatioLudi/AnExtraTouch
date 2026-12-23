@@ -1,0 +1,102 @@
+package gtnhqol.anextratouch.client;
+
+import gtnhqol.anextratouch.AnExtraTouch;
+import gtnhqol.anextratouch.Settings;
+import gtnhqol.anextratouch.logic.ScrollPitch;
+import java.lang.reflect.Method;
+import java.util.List;
+import java.util.function.Consumer;
+import net.minecraft.client.Minecraft;
+import net.minecraft.sounds.SoundSource;
+
+/**
+ * Sounds for NEI Rewrite's bookmarks, scrolling and deleting. NEI is optional and reached by reflection, so the mod
+ * builds without its jar; an NEI without these calls just stays silent.
+ */
+final class NeiSounds {
+
+    private static final ScrollPitch SCROLL = new ScrollPitch();
+
+    private static boolean looked;
+    private static Method groups;
+    // how many bookmarks there were last time, or -1 before the first count in this world
+    private static int bookmarks = -1;
+
+    private NeiSounds() {
+    }
+
+    /** A new world has its own starting count: loading it is not the player adding anything. */
+    static void clear() {
+        bookmarks = -1;
+    }
+
+    /** Every tick in a world. The first one hooks NEI, when bookmarks can be read safely. */
+    static void tick() {
+        if (!looked) {
+            looked = true;
+            hook();
+        }
+        if (groups != null && bookmarks < 0) bookmarks = count();
+    }
+
+    private static void hook() {
+        Class<?> api;
+        try {
+            api = Class.forName("codechicken.nei.api.API", false, NeiSounds.class.getClassLoader());
+        } catch (ClassNotFoundException | LinkageError e) {
+            return;
+        }
+        try {
+            groups = api.getMethod("getBookmarkGroups");
+            api.getMethod("onBookmarksChanged", Runnable.class).invoke(null, (Runnable) NeiSounds::bookmarksChanged);
+        } catch (ReflectiveOperationException | LinkageError e) {
+            groups = null;
+            AnExtraTouch.LOGGER.info("This NEI can't report bookmark changes, so they make no sound");
+        }
+        try {
+            api.getMethod("onPanelAction", Consumer.class).invoke(null, (Consumer<Object>) NeiSounds::panelAction);
+        } catch (ReflectiveOperationException | LinkageError e) {
+            AnExtraTouch.LOGGER.info("This NEI can't report scrolling and deleting, so they make no sound");
+        }
+    }
+
+    private static int count() {
+        try {
+            int n = 0;
+            for (Object group : (List<?>) groups.invoke(null)) {
+                n += ((List<?>) group.getClass().getMethod("items").invoke(group)).size();
+            }
+            return n;
+        } catch (ReflectiveOperationException | LinkageError e) {
+            AnExtraTouch.LOGGER.warn("Couldn't read NEI's bookmarks", e);
+            groups = null;
+            return -1;
+        }
+    }
+
+    private static void bookmarksChanged() {
+        if (Minecraft.getInstance().level == null || groups == null) return;
+        int before = bookmarks;
+        bookmarks = count();
+        if (before < 0 || bookmarks < 0 || bookmarks == before) return;
+        if (AnExtraTouch.settings().extraBookmarks) play(bookmarks > before ? "bookmark.add" : "bookmark.remove", 1);
+    }
+
+    /** {@code action} is NEI's PanelAction enum. */
+    private static void panelAction(Object action) {
+        Settings s = AnExtraTouch.settings();
+        String name = String.valueOf(action);
+        if (name.equals("SCROLL")) {
+            float pitch = SCROLL.at(System.nanoTime() / 1_000_000);
+            if (pitch > 0 && s.extraScreenScroll) play("generic.scroll", pitch);
+        } else if (name.equals("DELETE") && s.extraCreativeActions) {
+            play("item.delete_partial", 1);
+        }
+    }
+
+    private static void play(String event, float pitch) {
+        float volume = (float) AnExtraTouch.settings().extraSoundsVolume;
+        if (volume <= 0) return;
+        Sounds.play(Sounds.flat(Sounds.event(event), SoundSource.PLAYERS, volume, pitch));
+    }
+}

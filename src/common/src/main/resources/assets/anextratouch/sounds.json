@@ -126,5 +126,49 @@
         "type": "event"
       }
     ]
+  },
+  "bookmark.add": {
+    "sounds": [
+      {
+        "name": "minecraft:random/click",
+        "volume": 0.35,
+        "pitch": 1.4
+      }
+    ]
+  },
+  "bookmark.remove": {
+    "sounds": [
+      {
+        "name": "minecraft:random/click",
+        "volume": 0.2,
+        "pitch": 1.25
+      }
+    ]
+  },
+  "generic.scroll": {
+    "sounds": [
+      {
+        "name": "minecraft:note/hat",
+        "volume": 0.7,
+        "pitch": 1.8
+      }
+    ]
+  },
+  "item.delete_all": {
+    "sounds": [
+      {
+        "name": "minecraft:block.composter.empty",
+        "type": "event",
+        "volume": 0.6
+      }
+    ]
+  },
+  "item.delete_partial": {
+    "sounds": [
+      {
+        "name": "anextratouch:item.delete_all",
+        "type": "event"
+      }
+    ]
   }
 }

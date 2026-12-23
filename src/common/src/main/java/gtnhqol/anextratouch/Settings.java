@@ -131,6 +131,10 @@ public final class Settings {
     public boolean itemThrowSoundsEnabled = true;
     public boolean extraScreenshots = true;
     public boolean extraEntityPoof = false;
+    // these three need NEI Rewrite
+    public boolean extraBookmarks = true;
+    public boolean extraScreenScroll = true;
+    public boolean extraCreativeActions = true;
     @Range(min = 0, max = 2) public double extraSoundsVolume = 1.0;
 
     /** The settings, in file order. */

@@ -57,7 +57,9 @@ public final class ClientHooks {
         LocalPlayer player = mc.player;
         unspread.forEach(ClientHooks::spread);
         unspread.clear();
-        if (level == null || player == null || mc.isPaused()) return;
+        if (level == null || player == null) return;
+        NeiSounds.tick();
+        if (mc.isPaused()) return;
         Vec3 viewer = cameraPosition();
         CameraShake.tick(player);
         WetDrips.tick(level, viewer);
@@ -82,6 +84,7 @@ public final class ClientHooks {
         Waterfalls.clear();
         Waves.clear();
         CameraShake.reset();
+        NeiSounds.clear();
     }
 
     /** The mob's death animation has ended. */

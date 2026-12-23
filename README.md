@@ -16,6 +16,8 @@ has the rest.
 - The camera shakes while you fall and when you land, and on some loud sounds such as the Wither's.
 - Thrown potions, eggs, snowballs and ender pearls have a throwing sound instead of the bow's.
 - Taking a screenshot makes a sound.
+- With NEI Rewrite 1.5.0 or newer: sounds for adding and removing bookmarks,
+  scrolling its lists and recipes, and deleting items.
 - Off by default: grass and flowers wear down when walked through often enough, and a dead mob vanishes with a puff
   sound.
 
