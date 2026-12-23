@@ -57,6 +57,13 @@ final class Waterfalls {
             clear();
             return;
         }
+        //#if <=1.21.1
+        // with the slider at 0 the game drops a loop without saying so; start them afresh when it comes back
+        if (Minecraft.getInstance().options.getSoundSourceVolume(SoundSource.AMBIENT) <= 0) {
+            stopAll();
+            return;
+        }
+        //#endif
         // 0 means the game's own reach for a sound of this volume
         double range = s.waterfallSoundRange > 0 ? s.waterfallSoundRange
                 : 16 * Math.max(1, s.waterfallSoundVolume * 1.35);

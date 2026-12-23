@@ -10,13 +10,14 @@ has the rest.
 ## What it does
 - Animals and players drip for a while after leaving water or standing in the rain.
 - Water next to lava, or a lit furnace under water, gives off steam. Lava sometimes spits out a jet of flame.
-- Waterfalls roar, louder the taller they are.
+- Waterfalls roar where they pour into water.
 - Waves roll in at ocean shores and break with a splash and a sound.
-- Six other thunder recordings.
+- Thunder plays from six other recordings.
 - The camera shakes while you fall and when you land, and on some loud sounds such as the Wither's.
 - Thrown potions, eggs, snowballs and ender pearls have a throwing sound instead of the bow's.
 - Taking a screenshot makes a sound.
-- Off by default: grass and flowers wear down when walked over often enough, and mobs vanish with a puff sound.
+- Off by default: grass and flowers wear down when walked through often enough, and a dead mob vanishes with a puff
+  sound.
 
 ## Settings
 Use the mod list's config button (NeoForge and Forge), or bind "Open settings" under Controls > An Extra Touch. The
