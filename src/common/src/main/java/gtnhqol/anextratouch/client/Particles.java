@@ -334,6 +334,7 @@ public final class Particles {
 
         /** Lit from the water under the crest, and glowing on full moon nights. */
         private boolean moonlit() {
+            if (!AnExtraTouch.settings().waveFullMoonGlow) return false;
             //#if <=1.21.1
             // isDay() keeps its value from joining on the client, so read the clock
             long clock = level.getDayTime() % 24000;

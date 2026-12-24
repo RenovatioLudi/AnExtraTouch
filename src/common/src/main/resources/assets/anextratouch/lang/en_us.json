@@ -35,6 +35,7 @@
   "anextratouch.option.waveSoundRange": "Wave sound range (0 = vanilla)",
   "anextratouch.option.waveBreakingSoundChance": "Breaking sound: 1 in (n+1) waves",
   "anextratouch.option.waveScale": "Wave size (x)",
+  "anextratouch.option.waveFullMoonGlow": "Waves glow on full moon nights",
   "anextratouch.option.thunderSoundsEnabled": "Recorded thunder",
   "anextratouch.option.thunderSoundVolume": "Thunder volume",
   "anextratouch.option.cameraOverhaulEnabled": "Camera shakes (all below)",

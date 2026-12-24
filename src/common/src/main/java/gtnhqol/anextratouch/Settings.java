@@ -83,6 +83,8 @@ public final class Settings {
     @Range(min = 0, max = 512) public double waveSoundRange = 128;
     @Range(min = 0, max = Integer.MAX_VALUE) public int waveBreakingSoundChance = 40;
     @Range(min = 0.1, max = 8) public double waveScale = 1.0;
+    /** Not in the original: its code asks for this glow, but 1.7.10 never showed it in game. */
+    public boolean waveFullMoonGlow = true;
     public String[] waveBiomes = { "#minecraft:is_ocean", "#minecraft:is_beach", "minecraft:stony_shore" };
 
     @Group("thunder")
