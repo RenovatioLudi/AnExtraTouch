@@ -21,6 +21,10 @@ final class Ids {
     static ResourceLocation vanilla(String path) {
         return new ResourceLocation("minecraft", path);
     }
+
+    static ResourceLocation nei(String path) {
+        return new ResourceLocation("notenoughitems", path);
+    }
     //#elif 1.21.1
     static ResourceLocation mod(String path) {
         return ResourceLocation.fromNamespaceAndPath(AnExtraTouch.MODID, path);
@@ -29,6 +33,10 @@ final class Ids {
     static ResourceLocation vanilla(String path) {
         return ResourceLocation.fromNamespaceAndPath("minecraft", path);
     }
+
+    static ResourceLocation nei(String path) {
+        return ResourceLocation.fromNamespaceAndPath("notenoughitems", path);
+    }
     //#else
     static Identifier mod(String path) {
         return Identifier.fromNamespaceAndPath(AnExtraTouch.MODID, path);
@@ -36,6 +44,10 @@ final class Ids {
 
     static Identifier vanilla(String path) {
         return Identifier.fromNamespaceAndPath("minecraft", path);
+    }
+
+    static Identifier nei(String path) {
+        return Identifier.fromNamespaceAndPath("notenoughitems", path);
     }
     //#endif
 }

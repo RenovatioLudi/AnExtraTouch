@@ -170,5 +170,32 @@
         "type": "event"
       }
     ]
+  },
+  "generic.click": {
+    "sounds": [
+      {
+        "name": "minecraft:block.stone.hit",
+        "volume": 0.8,
+        "pitch": 2,
+        "type": "event"
+      }
+    ]
+  },
+  "item.pickup": {
+    "sounds": [
+      {
+        "name": "anextratouch:generic.click",
+        "type": "event"
+      }
+    ]
+  },
+  "item.clone": {
+    "sounds": [
+      {
+        "name": "minecraft:random/fizz",
+        "volume": 0.25,
+        "pitch": 2
+      }
+    ]
   }
 }

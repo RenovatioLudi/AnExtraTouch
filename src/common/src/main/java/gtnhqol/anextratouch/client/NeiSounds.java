@@ -3,15 +3,23 @@ package gtnhqol.anextratouch.client;
 import gtnhqol.anextratouch.AnExtraTouch;
 import gtnhqol.anextratouch.Settings;
 import gtnhqol.anextratouch.logic.ScrollPitch;
+import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.lang.reflect.Proxy;
 import java.util.List;
 import java.util.function.Consumer;
 import net.minecraft.client.Minecraft;
+//#if <=1.21.1
+import net.minecraft.client.gui.GuiGraphics;
+//#else
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+//#endif
 import net.minecraft.sounds.SoundSource;
 
 /**
- * Sounds for NEI Rewrite's bookmarks, scrolling and deleting. NEI is optional and reached by reflection, so the mod
- * builds without its jar; an NEI without these calls just stays silent.
+ * Sounds for NEI Rewrite's bookmarks, scrolling, giving, copying and deleting, and the heart on a new bookmark. NEI is
+ * optional and reached by reflection, so the mod builds without its jar; an NEI without these calls (before 1.5.0) is
+ * left alone.
  */
 final class NeiSounds {
 
@@ -59,8 +67,7 @@ final class NeiSounds {
             return;
         }
         try {
-            itemsLoaded = Class.forName("codechicken.nei.ItemList", false, NeiSounds.class.getClassLoader())
-                    .getMethod("isLoaded");
+            itemsLoaded = api.getMethod("isItemListLoaded");
             groups = api.getMethod("getBookmarkGroups");
             api.getMethod("onBookmarksChanged", Runnable.class).invoke(null, (Runnable) NeiSounds::bookmarksChanged);
         } catch (ReflectiveOperationException | LinkageError e) {
@@ -71,6 +78,60 @@ final class NeiSounds {
             api.getMethod("onPanelAction", Consumer.class).invoke(null, (Consumer<Object>) NeiSounds::panelAction);
         } catch (ReflectiveOperationException | LinkageError e) {
             AnExtraTouch.LOGGER.info("This NEI can't report scrolling and deleting, so they make no sound");
+        }
+        try {
+            api.getMethod("onItemAction", Consumer.class).invoke(null, (Consumer<Object>) NeiSounds::itemAction);
+        } catch (ReflectiveOperationException | LinkageError e) {
+            AnExtraTouch.LOGGER.info("This NEI can't report giving and copying items, so they make no sound");
+        }
+        try {
+            hookHeart(api);
+        } catch (ReflectiveOperationException | IllegalArgumentException | LinkageError e) {
+            AnExtraTouch.LOGGER.info("This NEI can't draw over new bookmarks, so they get no heart");
+        }
+    }
+
+    /** NEI's BookmarkEffect, implemented without compiling against it. NEI's animation option turns the heart off. */
+    private static void hookHeart(Class<?> api) throws ReflectiveOperationException {
+        ClassLoader loader = NeiSounds.class.getClassLoader();
+        Class<?> effect = Class.forName("codechicken.nei.api.BookmarkEffect", false, loader);
+        Field animation = Class.forName("codechicken.nei.NEIConfig", false, loader).getField("BOOKMARKS_ANIMATION");
+        Method animated = animation.getType().getMethod("get");
+        Object heart = Proxy.newProxyInstance(loader, new Class<?>[] { effect }, (proxy, method, args) -> {
+            if (method.getDeclaringClass() == Object.class) {
+                return switch (method.getName()) {
+                    case "equals" -> proxy == args[0];
+                    case "hashCode" -> System.identityHashCode(proxy);
+                    default -> "An Extra Touch's bookmark heart";
+                };
+            }
+            if (Boolean.TRUE.equals(animated.invoke(animation.get(null)))) {
+                // draw(graphics, stack, x, y, size, age)
+                //#if <=1.21.1
+                GuiGraphics graphics = (GuiGraphics) args[0];
+                //#else
+                GuiGraphicsExtractor graphics = (GuiGraphicsExtractor) args[0];
+                //#endif
+                NeiHeart.draw(graphics, (Integer) args[2], (Integer) args[3], (Integer) args[4], (Long) args[5]);
+            }
+            return null;
+        });
+        api.getMethod("addBookmarkEffect", effect).invoke(null, heart);
+    }
+
+    /** {@code action} is NEI's ItemAction record. Favorites make no sound, as in the original. */
+    private static void itemAction(Object action) {
+        if (!AnExtraTouch.settings().extraCreativeActions) return;
+        String type;
+        try {
+            type = String.valueOf(action.getClass().getMethod("type").invoke(action));
+        } catch (ReflectiveOperationException | LinkageError e) {
+            return;
+        }
+        if (type.equals("GIVE")) {
+            play("item.pickup", 1);
+        } else if (type.equals("COPY")) {
+            play("item.clone", 1);
         }
     }
 

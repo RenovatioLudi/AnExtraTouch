@@ -63,6 +63,6 @@
   "anextratouch.option.extraEntityPoof": "Death puff sound",
   "anextratouch.option.extraBookmarks": "NEI bookmark sounds",
   "anextratouch.option.extraScreenScroll": "NEI scroll sounds",
-  "anextratouch.option.extraCreativeActions": "NEI delete sound",
+  "anextratouch.option.extraCreativeActions": "NEI give, copy and delete sounds",
   "anextratouch.option.extraSoundsVolume": "Volume: screenshot, puff, NEI"
 }

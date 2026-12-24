@@ -131,7 +131,7 @@ public final class Settings {
     public boolean itemThrowSoundsEnabled = true;
     public boolean extraScreenshots = true;
     public boolean extraEntityPoof = false;
-    // these three need NEI Rewrite
+    // these three need NEI Rewrite; extraCreativeActions covers giving, copying and deleting
     public boolean extraBookmarks = true;
     public boolean extraScreenScroll = true;
     public boolean extraCreativeActions = true;
