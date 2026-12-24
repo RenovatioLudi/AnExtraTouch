@@ -26,7 +26,8 @@ Use the mod list's config button (NeoForge and Forge), or bind "Open settings" u
 file is `config/anextratouch.properties`, with the original's names and defaults. Lists can only be edited in the file.
 
 Where another installed mod already has an effect, this one stays off: steam, lava jets and the waterfall sound with
-Dynamic Surroundings, waves with Coastal Waves, thunder with ImmersiveThunder. `yieldToOtherMods=false` turns both on.
+Dynamic Surroundings (or its Rebirth fork), waves with Coastal Waves, thunder with
+ImmersiveThunder. `yieldToOtherMods=false` turns them on anyway.
 
 Trampling is decided by the server, so the server needs the mod for it. Everything else works with the mod on the
 client only.

@@ -62,16 +62,19 @@ public final class AnExtraTouch {
         return false;
     }
 
+    // the Rebirth fork has its own mod id
+    private static final String[] DYNAMIC_SURROUNDINGS = { "dsurround", "dsrebirth" };
+
     public static boolean steamOn() {
-        return settings.steamEnabled && !yields("dsurround");
+        return settings.steamEnabled && !yields(DYNAMIC_SURROUNDINGS);
     }
 
     public static boolean lavaJetsOn() {
-        return settings.lavaJetsEnabled && !yields("dsurround");
+        return settings.lavaJetsEnabled && !yields(DYNAMIC_SURROUNDINGS);
     }
 
     public static boolean waterfallSoundOn() {
-        return settings.waterfallSoundEnabled && !yields("dsurround");
+        return settings.waterfallSoundEnabled && !yields(DYNAMIC_SURROUNDINGS);
     }
 
     public static boolean wavesOn() {
