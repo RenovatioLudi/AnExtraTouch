@@ -25,14 +25,16 @@ has the rest.
 Use the mod list's config button (NeoForge and Forge), or bind "Open settings" under Controls > An Extra Touch. The
 file is `config/anextratouch.properties`, with the original's names and defaults. Lists can only be edited in the file.
 
-With Dynamic Surroundings, Coastal Waves or ImmersiveThunder installed, the effects they already have stay off here.
-`yieldToOtherMods=false` turns both on.
+Where another installed mod already has an effect, this one stays off: steam, lava jets and the waterfall sound with
+Dynamic Surroundings, waves with Coastal Waves, thunder with ImmersiveThunder. `yieldToOtherMods=false` turns both on.
 
 Trampling is decided by the server, so the server needs the mod for it. Everything else works with the mod on the
 client only.
 
 ## Building
 `tools/build.sh all` builds every version. The jars to test land in `dist/dev/`. `tools/build.sh 26.2` builds one.
+The script runs Gradle offline, so on a fresh machine first run `python3 tools/sync.py <version>` and then
+`./gradlew build` in `Versions/<version>`.
 
 ## License
 GPL-3.0 (see COPYING). The sounds have their own terms, and two of the waterfall recordings may not be used

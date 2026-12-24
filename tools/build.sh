@@ -7,8 +7,7 @@
 # --driver (after the version) also builds the test driver jars.
 # Those are the jars to drop into a test instance; the release jars stay in Versions/<mc>/<loader>/build/libs.
 #
-# The optional NEI dependency is read from ../NEI port/dist/dev by default; set NEI_DEV_DIR (or -Pnei_dev_dir) to
-# point somewhere else. Gradle runs --offline: run one build without it first on a fresh machine.
+# Gradle runs --offline: run one build without it first on a fresh machine.
 set -u
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 MODID=$(sed -n 's/^mod_id *= *//p' "$ROOT/src/gradle.properties" | tr -d '[:space:]')

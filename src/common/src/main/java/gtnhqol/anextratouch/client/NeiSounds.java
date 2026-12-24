@@ -52,7 +52,7 @@ final class NeiSounds {
     private static boolean ready() {
         try {
             return (Boolean) itemsLoaded.invoke(null);
-        } catch (ReflectiveOperationException | LinkageError e) {
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
             AnExtraTouch.LOGGER.warn("Couldn't ask NEI about its item list", e);
             groups = null;
             return false;
@@ -70,23 +70,23 @@ final class NeiSounds {
             itemsLoaded = api.getMethod("isItemListLoaded");
             groups = api.getMethod("getBookmarkGroups");
             api.getMethod("onBookmarksChanged", Runnable.class).invoke(null, (Runnable) NeiSounds::bookmarksChanged);
-        } catch (ReflectiveOperationException | LinkageError e) {
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
             groups = null;
             AnExtraTouch.LOGGER.info("This NEI can't report bookmark changes, so they make no sound");
         }
         try {
             api.getMethod("onPanelAction", Consumer.class).invoke(null, (Consumer<Object>) NeiSounds::panelAction);
-        } catch (ReflectiveOperationException | LinkageError e) {
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
             AnExtraTouch.LOGGER.info("This NEI can't report scrolling and deleting, so they make no sound");
         }
         try {
             api.getMethod("onItemAction", Consumer.class).invoke(null, (Consumer<Object>) NeiSounds::itemAction);
-        } catch (ReflectiveOperationException | LinkageError e) {
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
             AnExtraTouch.LOGGER.info("This NEI can't report giving and copying items, so they make no sound");
         }
         try {
             hookHeart(api);
-        } catch (ReflectiveOperationException | IllegalArgumentException | LinkageError e) {
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
             AnExtraTouch.LOGGER.info("This NEI can't draw over new bookmarks, so they get no heart");
         }
     }
@@ -125,7 +125,7 @@ final class NeiSounds {
         String type;
         try {
             type = String.valueOf(action.getClass().getMethod("type").invoke(action));
-        } catch (ReflectiveOperationException | LinkageError e) {
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
             return;
         }
         if (type.equals("GIVE")) {
@@ -142,7 +142,7 @@ final class NeiSounds {
                 n += ((List<?>) group.getClass().getMethod("items").invoke(group)).size();
             }
             return n;
-        } catch (ReflectiveOperationException | LinkageError e) {
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
             AnExtraTouch.LOGGER.warn("Couldn't read NEI's bookmarks", e);
             groups = null;
             return -1;
