@@ -12,7 +12,7 @@ has the rest.
 - Water next to lava, or a lit furnace under water, gives off steam. Lava sometimes spits out a jet of flame.
 - Waterfalls roar where they pour into water.
 - Waves roll in at ocean shores and break with a splash and a sound. On full moon nights they glow, which the original's
-  code asks for but 1.7.10 never showed (`waveFullMoonGlow=false` turns it off).
+  code asks for, though it didn't show in our 1.7.10 test (`waveFullMoonGlow=false` turns it off).
 - Thunder plays from six other recordings.
 - The camera shakes while you fall and when you land, and on some loud sounds such as the Wither's.
 - Thrown potions, eggs, snowballs and ender pearls have a throwing sound instead of the bow's.
