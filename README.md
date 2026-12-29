@@ -1,5 +1,7 @@
 # An Extra Touch
 
+[![CurseForge downloads](https://cf.way2muchnoise.eu/1899384.svg)](https://www.curseforge.com/minecraft/mc-mods/an-extra-touch-modern)
+
 A port of [An Extra Touch](https://github.com/AngelicIndustries/AnExtraTouch), Angelic Industries' 1.7.10 mod of small
 effects and sounds, to Minecraft 1.20.1 (Forge, Fabric) and 1.21.1, 26.1.2, 26.2, 26.3 and 26.4 (NeoForge, Fabric).
 Not made or endorsed by Angelic Industries.
