@@ -68,6 +68,11 @@ public final class ClientHooks {
         Waves.tick(level, player);
     }
 
+    /** A block changed, or a chunk came or went. */
+    public static void terrainChanged() {
+        Waves.forgetShores();
+    }
+
     static Vec3 cameraPosition() {
         //#if <=1.21.1
         return Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();

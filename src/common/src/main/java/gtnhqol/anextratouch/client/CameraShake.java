@@ -112,5 +112,7 @@ public final class CameraShake {
         pitch = (float) p;
         yaw = (float) y;
         roll = (float) SHAKES.roll;
+        // the shakes keep running out of sight, so one isn't waiting when the view comes back
+        if (!s.cameraOverhaulThirdPerson && !mc.options.getCameraType().isFirstPerson()) pitch = yaw = roll = 0;
     }
 }

@@ -56,6 +56,11 @@ final class Waves {
         budget = 0;
     }
 
+    /** The coastline may have moved, so every shore has to be looked for again. */
+    static void forgetShores() {
+        SHORES.clear();
+    }
+
     static void tick(ClientLevel level, LocalPlayer player) {
         Settings s = AnExtraTouch.settings();
         if (builtFor != AnExtraTouch.revision()) {
@@ -97,7 +102,8 @@ final class Waves {
         if (!inView(player, x + 0.5, z + 0.5, s.waveSpawningFOVLimit)) return false;
         if (!level.getChunkSource().hasChunk(x >> 4, z >> 4)) return false;
         int top = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z);
-        if (!biomeAllowed(level.getBiome(new BlockPos(x, top, z)), s.waveBiomes)) return false;
+        Holder<Biome> biome = level.getBiome(new BlockPos(x, top, z));
+        if (!biomeAllowed(biome, s.waveBiomes) || biomeAllowed(biome, s.waveBiomeBlacklist)) return false;
         int y = Integer.MIN_VALUE;
         for (int at = top; at >= top - 24; at--) {
             if (Coast.surfaceWater(terrain, x, at, z)) {

@@ -50,8 +50,9 @@ final class WetDrips {
             if (!(entity instanceof LivingEntity living) || entity.distanceToSqr(viewer) > RANGE_SQ) continue;
             // neither spectators nor armour stands existed in 1.7.10
             if (entity.isSpectator() || entity instanceof ArmorStand) continue;
-            if (Arrays.asList(s.wetnessEntityBlacklist)
-                    .contains(BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString())) continue;
+            boolean listed = Arrays.asList(s.wetnessEntityBlacklist)
+                    .contains(BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString());
+            if (listed == s.wetnessEntityListIsBlacklist) continue;
             tick(level, living, s);
         }
     }

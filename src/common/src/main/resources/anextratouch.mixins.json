@@ -9,7 +9,9 @@
   "client": [
     "CameraMixin",
     "ChannelAccessor",
+    "ClientLevelMixin",
     "GameRendererMixin",
+    "LevelChunkMixin",
     "ScreenshotMixin",
     "SoundEngineAccessor",
     "SoundEngineMixin",

@@ -51,6 +51,8 @@ public final class Settings {
     @Range(min = 0.1, max = 100) public double wetnessDuration = 1.0;
     @Range(min = 0.1, max = 100) public double wetnessParticleDensity = 1.0;
     public String[] wetnessEntityBlacklist = { "minecraft:silverfish", "minecraft:endermite", "minecraft:bee" };
+    /** false turns the list above into the only creatures that drip. */
+    public boolean wetnessEntityListIsBlacklist = true;
 
     @Group("steam_and_lava")
     public boolean steamEnabled = true;
@@ -86,6 +88,8 @@ public final class Settings {
     /** Not in the original: its code asks for this glow, but it didn't show in a 1.7.10 test. */
     public boolean waveFullMoonGlow = true;
     public String[] waveBiomes = { "#minecraft:is_ocean", "#minecraft:is_beach", "minecraft:stony_shore" };
+    /** No waves in these, even where the list above allows them. */
+    public String[] waveBiomeBlacklist = {};
 
     @Group("thunder")
     public boolean thunderSoundsEnabled = true;
@@ -93,6 +97,7 @@ public final class Settings {
 
     @Group("camera")
     public boolean cameraOverhaulEnabled = true;
+    public boolean cameraOverhaulThirdPerson = true;
     public boolean cameraDisableWhilePaused = true;
     @Range(min = 0, max = 100) public double cameraShakeMaxIntensity = 2.5;
     @Range(min = 0.1, max = 100) public double cameraShakeMaxFrequency = 6.0;
